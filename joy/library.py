@@ -231,19 +231,22 @@ def _text_to_defs(text):
 #
 
 
-def parse((text, stack)):
+def parse(*args):
   '''Parse the string on the stack to a Joy expression.'''
+  text, stack = args[0]
   expression = text_to_expression(text)
   return expression, stack
 
 
-def first(((head, tail), stack)):
+def first(*args):
   '''first == uncons pop'''
+  (head, tail), stack = args[0]
   return head, stack
 
 
-def rest(((head, tail), stack)):
+def rest(*args):
   '''rest == uncons popd'''
+  (head, tail), stack = args[0]
   return tail, stack
 
 
@@ -548,12 +551,13 @@ def concat(S):
   return tos, stack
 
 
-def shunt((tos, (second, stack))):
+def shunt(*args):
   '''
   shunt == [swons] step
 
   Like concat but reverses the top list into the second.
   '''
+  tos, (second, stack) = args[0]
   while tos:
     term, tos = tos
     second = term, second
@@ -1178,7 +1182,7 @@ def loop(stack, expression, dictionary):
 builtins = (
   BinaryBuiltinWrapper(operator.add),
   BinaryBuiltinWrapper(operator.and_),
-  BinaryBuiltinWrapper(operator.div),
+  BinaryBuiltinWrapper(operator.truediv),
   BinaryBuiltinWrapper(operator.eq),
   BinaryBuiltinWrapper(operator.floordiv),
   BinaryBuiltinWrapper(operator.ge),
